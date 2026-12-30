@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Shadow Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Text Shadow Generator</h1>
+      <p class="subtitle">Sliders adjust karein aur ready-to-use CSS text-shadow code copy karein</p>
+    </header>
+
+    <div class="workspace">
+      <section class="controls">
+        <div class="control-group">
+          <label for="preview-text-input">Preview Text</label>
+          <input type="text" id="preview-text-input" value="SHADOW" maxlength="24" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="h-offset">Horizontal Offset (X)</label>
+            <span id="h-offset-val">6px</span>
+          </div>
+          <input type="range" id="h-offset" min="-50" max="50" value="6" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="v-offset">Vertical Offset (Y)</label>
+            <span id="v-offset-val">6px</span>
+          </div>
+          <input type="range" id="v-offset" min="-50" max="50" value="6" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="blur-radius">Blur Radius</label>
+            <span id="blur-radius-val">10px</span>
+          </div>
+          <input type="range" id="blur-radius" min="0" max="50" value="10" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="shadow-opacity">Opacity</label>
+            <span id="shadow-opacity-val">0.45</span>
+          </div>
+          <input type="range" id="shadow-opacity" min="0" max="1" step="0.01" value="0.45" />
+        </div>
+
+        <div class="inline-controls">
+          <div class="color-group">
+            <label for="shadow-color">Shadow Color</label>
+            <input type="color" id="shadow-color" value="#111111" />
+          </div>
+          <div class="color-group">
+            <label for="text-color">Text Color</label>
+            <input type="color" id="text-color" value="#111111" />
+          </div>
+        </div>
+
+        <button id="reset-btn" class="btn-secondary" type="button">Reset Defaults</button>
+      </section>
+
+      <section class="preview-panel">
+        <div class="preview-stage">
+          <h2 id="preview-text" class="preview-text">SHADOW</h2>
+        </div>
+
+        <div class="code-output">
+          <div class="code-header">
+            <span>Generated CSS</span>
+            <button id="copy-btn" class="btn-primary" type="button">Copy CSS</button>
+          </div>
+          <pre><code id="css-code">text-shadow: 6px 6px 10px rgba(17, 17, 17, 0.45);</code></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

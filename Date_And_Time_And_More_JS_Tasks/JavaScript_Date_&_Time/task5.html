@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 5 - Event Countdown Timer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #191919;
+            padding: 40px 30px;
+            border: 1px solid #393328;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #D6B477;
+            font-size: 27px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #D6B477;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            color-scheme: dark;
+        }
+
+        input:focus {
+            border-color: #D6B477;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #D6B477, #A98545);
+            border: none;
+            border-radius: 8px;
+            color: #171717;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #E9CE9B, #C39A55);
+            transform: translateY(-2px);
+        }
+
+        #countdown {
+            display: none;
+            margin-top: 35px;
+        }
+
+        #eventTitle {
+            color: #D6B477;
+            font-size: 21px;
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .time-box {
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 10px;
+            padding: 20px 5px;
+        }
+
+        .time-box h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-box p {
+            color: #D6B477;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        #eventStarted {
+            display: none;
+            margin-top: 30px;
+            color: #D6B477;
+            font-size: 25px;
+            line-height: 1.5;
+        }
+
+        #error {
+            color: #FF7070;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .timer {
+                gap: 6px;
+            }
+
+            .time-box {
+                padding: 15px 3px;
+            }
+
+            .time-box h2 {
+                font-size: 23px;
+            }
+
+            .time-box p {
+                font-size: 9px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">⏳</div>
+
+        <h1>EVENT COUNTDOWN</h1>
+
+        <p class="subtitle">Something Exciting Is Coming!</p>
+
+
+        <div class="input-group">
+
+            <label for="eventName">Event Name</label>
+
+            <input type="text" id="eventName" placeholder="Enter your event name">
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="eventDate">Event Date & Time</label>
+
+            <input type="datetime-local" id="eventDate">
+
+        </div>
+
+
+        <button onclick="startCountdown()">
+            Start Countdown
+        </button>
+
+
+        <p id="error"></p>
+
+
+        <div id="countdown">
+
+            <h2 id="eventTitle"></h2>
+
+            <div class="timer">
+
+                <div class="time-box">
+
+                    <h2 id="days">00</h2>
+
+                    <p>DAYS</p>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <h2 id="hours">00</h2>
+
+                    <p>HOURS</p>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <h2 id="minutes">00</h2>
+
+                    <p>MINUTES</p>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <h2 id="seconds">00</h2>
+
+                    <p>SECONDS</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <h2 id="eventStarted">🎉 Event Started! 🎉</h2>
+
+
+    </div>
+
+
+    <script>
+
+        let eventName = document.getElementById("eventName");
+
+        let eventDate = document.getElementById("eventDate");
+
+        let countdown = document.getElementById("countdown");
+
+        let eventTitle = document.getElementById("eventTitle");
+
+        let eventStarted = document.getElementById("eventStarted");
+
+        let error = document.getElementById("error");
+
+        let timer;
+
+
+        function startCountdown() {
+
+            if (!eventName.value.trim() || !eventDate.value) {
+
+                error.innerText = "Please enter event name and date!";
+
+                countdown.style.display = "none";
+
+                eventStarted.style.display = "none";
+
+                clearInterval(timer);
+
+                return;
+
+            }
+
+
+            let targetDate = new Date(eventDate.value);
+
+            if (isNaN(targetDate.getTime())) {
+
+                error.innerText = "Please enter a valid event date!";
+
+                return;
+
+            }
+
+
+            if (targetDate.getTime() <= new Date().getTime()) {
+
+                error.innerText = "Please select a future date and time!";
+
+                countdown.style.display = "none";
+
+                eventStarted.style.display = "none";
+
+                clearInterval(timer);
+
+                return;
+
+            }
+
+
+            error.innerText = "";
+
+            eventTitle.innerText = eventName.value.trim();
+
+            countdown.style.display = "block";
+
+            eventStarted.style.display = "none";
+
+
+            clearInterval(timer);
+
+            updateCountdown(targetDate);
+
+
+            timer = setInterval(function () {
+
+                updateCountdown(targetDate);
+
+            }, 1000);
+
+        }
+
+
+        function updateCountdown(targetDate) {
+
+            let now = new Date();
+
+
+            let difference = targetDate.getTime() - now.getTime();
+
+
+            if (difference <= 0) {
+
+                clearInterval(timer);
+
+                countdown.style.display = "none";
+
+                eventStarted.style.display = "block";
+
+                eventStarted.innerText = "🎉 Event Started! 🎉";
+
+                return;
+
+            }
+
+
+            let days = Math.floor(
+                difference / (1000 * 60 * 60 * 24)
+            );
+
+
+            let hours = Math.floor(
+                (difference / (1000 * 60 * 60)) % 24
+            );
+
+
+            let minutes = Math.floor(
+                (difference / (1000 * 60)) % 60
+            );
+
+
+            let seconds = Math.floor(
+                (difference / 1000) % 60
+            );
+
+
+            document.getElementById("days").innerText =
+                String(days).padStart(2, "0");
+
+
+            document.getElementById("hours").innerText =
+                String(hours).padStart(2, "0");
+
+
+            document.getElementById("minutes").innerText =
+                String(minutes).padStart(2, "0");
+
+
+            document.getElementById("seconds").innerText =
+                String(seconds).padStart(2, "0");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

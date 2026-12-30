@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Assignments Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #101010;
+      color: #F3F1EC;
+      min-height: 100vh;
+      padding: 48px 20px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid #393328;
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      color: #D6B477;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+    }
+
+    .count-badge {
+      background-color: #191919;
+      border: 1px solid #D6B477;
+      color: #D6B477;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      border-left: 3px solid #D6B477;
+      padding-left: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: #D6B477;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: #888888;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: #191919;
+      border: 1px solid #393328;
+      padding: 22px;
+      text-decoration: none;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #D6B477;
+      background-color: #202020;
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .num {
+      color: #D6B477;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .arrow {
+      color: #777777;
+      font-size: 1rem;
+      transition: color 0.2s ease;
+    }
+
+    .card:hover .arrow {
+      color: #D6B477;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: #999999;
+      line-height: 1.4;
+    }
+
+    footer {
+      border-top: 1px solid #393328;
+      padding-top: 20px;
+      text-align: center;
+      color: #777777;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <p class="brand">JavaScript Portfolio</p>
+        <h1>All Assignments & Projects</h1>
+      </div>
+      <div class="count-badge">15 TOTAL PROJECTS</div>
+    </header>
+
+    <section>
+      <div class="section-header">
+        <h2>JavaScript Date &amp; Time</h2>
+        <span>10 Tasks &bull; Folder: JavaScript_Date_&amp;_Time/</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="JavaScript_Date_&_Time/task1.html">
+          <div class="card-top"><span class="num">TASK 01</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Digital Clock</h3>
+            <p>Live local time with AM/PM and automatic updates.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task2.html">
+          <div class="card-top"><span class="num">TASK 02</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Age Calculator</h3>
+            <p>Calculate exact age in years, months, and days.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task3.html">
+          <div class="card-top"><span class="num">TASK 03</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Birthday Countdown</h3>
+            <p>Live countdown timer to your next birthday.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task4.html">
+          <div class="card-top"><span class="num">TASK 04</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Days Between Two Dates</h3>
+            <p>Total days, weeks, and remaining days calculator.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task5.html">
+          <div class="card-top"><span class="num">TASK 05</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Event Countdown Timer</h3>
+            <p>Custom event countdown with days, hours, minutes &amp; seconds.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task6.html">
+          <div class="card-top"><span class="num">TASK 06</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Working Days Calculator</h3>
+            <p>Calculate business days with optional public holiday exclusion.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task7.html">
+          <div class="card-top"><span class="num">TASK 07</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Meeting Scheduler</h3>
+            <p>Schedule meetings with live Upcoming / Ongoing / Completed status.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task8.html">
+          <div class="card-top"><span class="num">TASK 08</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Time Zone Converter</h3>
+            <p>Live world clocks for Karachi, London, New York, and Tokyo.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task9.html">
+          <div class="card-top"><span class="num">TASK 09</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Monthly Calendar Generator</h3>
+            <p>Interactive calendar with month/year selection and today highlight.</p>
+          </div>
+        </a>
+        <a class="card" href="JavaScript_Date_&_Time/task10.html">
+          <div class="card-top"><span class="num">TASK 10</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Subscription Expiry Tracker</h3>
+            <p>Track active, expiring, and expired subscriptions with localStorage.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>More Tasks</h2>
+        <span>5 Mini Projects &bull; Folder: More_Tasks/</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="More_Tasks/box-shadow-generator/index.html">
+          <div class="card-top"><span class="num">PROJECT 01</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Box Shadow Generator</h3>
+            <p>Sliders for X/Y, blur, spread, opacity, color, inset &amp; copy CSS.</p>
+          </div>
+        </a>
+        <a class="card" href="More_Tasks/dice-game-5-js-ways/index.html">
+          <div class="card-top"><span class="num">PROJECT 02</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Dice Game (5 JS Ways)</h3>
+            <p>2-Player Dice Game built with 5 separate JS implementation files.</p>
+          </div>
+        </a>
+        <a class="card" href="More_Tasks/rgba-hex-color-generator/index.html">
+          <div class="card-top"><span class="num">PROJECT 03</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>RGBA &amp; HEX Color Generator</h3>
+            <p>Interactive RGBA sliders, random generator &amp; one-click copy.</p>
+          </div>
+        </a>
+        <a class="card" href="More_Tasks/image-slider/index.html">
+          <div class="card-top"><span class="num">PROJECT 04</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Image Slider</h3>
+            <p>5-image switcher controlled by clicking the image or Next/Previous buttons.</p>
+          </div>
+        </a>
+        <a class="card" href="More_Tasks/text-shadow-generator/index.html">
+          <div class="card-top"><span class="num">PROJECT 05</span><span class="arrow">&rarr;</span></div>
+          <div>
+            <h3>Text Shadow Generator</h3>
+            <p>Live custom text shadow studio with color pickers &amp; copy CSS.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Complete JavaScript Assignments Collection &bull; 100% Vanilla HTML, CSS &amp; JavaScript</p>
+    </footer>
+  </div>
+</body>
+
+</html>

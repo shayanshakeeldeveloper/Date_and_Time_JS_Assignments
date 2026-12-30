@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 6 - Working Days Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #191919;
+            padding: 40px 30px;
+            border: 1px solid #393328;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #D6B477;
+            font-size: 27px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #D6B477;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            color-scheme: dark;
+        }
+
+        input:focus {
+            border-color: #D6B477;
+        }
+
+        .holiday-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            text-align: left;
+            color: #BBBBBB;
+            font-size: 13px;
+        }
+
+        .holiday-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: #D6B477;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #D6B477, #A98545);
+            border: none;
+            border-radius: 8px;
+            color: #171717;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #E9CE9B, #C39A55);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 10px;
+        }
+
+        #result h2 {
+            color: #D6B477;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        #workingDays {
+            color: white;
+            font-size: 35px;
+            font-weight: 700;
+        }
+
+        .result-label {
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        #error {
+            color: #FF7070;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 30px 18px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">💼</div>
+
+        <h1>WORKING DAYS</h1>
+
+        <p class="subtitle">Calculate Your Business Days</p>
+
+
+        <div class="input-group">
+
+            <label for="startDate">Starting Date</label>
+
+            <input type="date" id="startDate">
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="endDate">Ending Date</label>
+
+            <input type="date" id="endDate">
+
+        </div>
+
+
+        <div class="holiday-option">
+
+            <input type="checkbox" id="excludeHolidays">
+
+            <label for="excludeHolidays">
+                Exclude Public Holidays
+            </label>
+
+        </div>
+
+
+        <button onclick="calculateWorkingDays()">
+            Calculate Working Days
+        </button>
+
+
+        <div id="result">
+
+            <h2>Working Days</h2>
+
+            <h3 id="workingDays">0</h3>
+
+            <p class="result-label">TOTAL BUSINESS DAYS</p>
+
+        </div>
+
+
+        <p id="error"></p>
+
+    </div>
+
+
+    <script>
+
+        let startDate = document.getElementById("startDate");
+
+        let endDate = document.getElementById("endDate");
+
+        let result = document.getElementById("result");
+
+        let workingDays = document.getElementById("workingDays");
+
+        let error = document.getElementById("error");
+
+        let excludeHolidays = document.getElementById("excludeHolidays");
+
+
+        // Public holidays (YYYY-MM-DD)
+
+        let holidays = [
+
+            "2026-01-01",
+            "2026-03-23",
+            "2026-05-01",
+            "2026-08-14",
+            "2026-12-25"
+
+        ];
+
+
+        function calculateWorkingDays() {
+
+            if (!startDate.value || !endDate.value) {
+
+                error.innerText = "Please select both dates!";
+
+                result.style.display = "none";
+
+                return;
+
+            }
+
+
+            let start = new Date(startDate.value + "T00:00:00");
+
+            let end = new Date(endDate.value + "T00:00:00");
+
+
+            if (start > end) {
+
+                error.innerText = "Ending date must be after starting date!";
+
+                result.style.display = "none";
+
+                return;
+
+            }
+
+
+            let totalWorkingDays = 0;
+
+
+            // Loop through both dates
+
+            for (
+                let date = new Date(start);
+                date <= end;
+                date.setDate(date.getDate() + 1)
+            ) {
+
+
+                let day = date.getDay();
+
+
+                // Saturday (6) and Sunday (0)
+
+                if (day !== 0 && day !== 6) {
+
+
+                    let currentDate =
+
+                        date.getFullYear() + "-" +
+
+                        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+
+                        String(date.getDate()).padStart(2, "0");
+
+
+                    if (excludeHolidays.checked) {
+
+                        if (!holidays.includes(currentDate)) {
+
+                            totalWorkingDays++;
+
+                        }
+
+                    } else {
+
+                        totalWorkingDays++;
+
+                    }
+
+                }
+
+            }
+
+
+            workingDays.innerText = totalWorkingDays;
+
+            result.style.display = "block";
+
+            error.innerText = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

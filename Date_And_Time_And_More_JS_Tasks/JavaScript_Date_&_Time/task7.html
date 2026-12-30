@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 7 - Meeting Scheduler</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #b8860b;
+            box-shadow: 0 0 25px rgba(218, 165, 32, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #d4af37;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #292929;
+            border: 1px solid #555;
+            border-radius: 7px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #d4af37, #a67c00);
+            color: black;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #292929;
+            border-radius: 10px;
+            display: none;
+            line-height: 2;
+        }
+
+        .result h2 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            color: #ddd;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        #error {
+            color: #ff6666;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Meeting Scheduler</h1>
+
+        <label for="meetingDate">Meeting Date</label>
+        <input type="date" id="meetingDate">
+
+        <label for="startTime">Starting Time</label>
+        <input type="time" id="startTime">
+
+        <label for="duration">Meeting Duration (Minutes)</label>
+        <input type="number" id="duration" placeholder="Enter duration in minutes" min="1">
+
+        <button onclick="scheduleMeeting()">Schedule Meeting</button>
+
+        <p id="error"></p>
+
+        <div class="result" id="result">
+
+            <h2>Meeting Details</h2>
+
+            <p>Meeting Date: <span id="showDate"></span></p>
+
+            <p>Starting Time: <span id="showStart"></span></p>
+
+            <p>Ending Time: <span id="showEnd"></span></p>
+
+            <p>Duration: <span id="showDuration"></span></p>
+
+            <p>Status: <span class="status" id="showStatus"></span></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let meetingInterval;
+
+        function scheduleMeeting() {
+
+            let dateValue = document.getElementById("meetingDate").value;
+            let timeValue = document.getElementById("startTime").value;
+            let duration = Number(document.getElementById("duration").value);
+
+            let error = document.getElementById("error");
+            let result = document.getElementById("result");
+
+            error.innerText = "";
+            result.style.display = "none";
+
+            if (dateValue === "" || timeValue === "" || duration <= 0 || !Number.isFinite(duration)) {
+                error.innerText = "Please enter valid meeting details!";
+                return;
+            }
+
+            let meetingStart = new Date(dateValue + "T00:00:00");
+
+            let [hours, minutes] = timeValue.split(":");
+
+            meetingStart.setHours(Number(hours));
+            meetingStart.setMinutes(Number(minutes));
+
+            let meetingEnd = new Date(meetingStart.getTime());
+
+            meetingEnd.setMinutes(
+                meetingEnd.getMinutes() + duration
+            );
+
+            document.getElementById("showDate").innerText =
+                meetingStart.toLocaleDateString();
+
+            document.getElementById("showStart").innerText =
+                meetingStart.toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            document.getElementById("showEnd").innerText =
+                meetingEnd.toLocaleString([], {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+
+            document.getElementById("showDuration").innerText =
+                duration + " Minutes";
+
+            result.style.display = "block";
+
+            function updateStatus() {
+
+                let now = new Date();
+
+                let currentTime = now.getTime();
+                let startTime = meetingStart.getTime();
+                let endTime = meetingEnd.getTime();
+
+                let status = "";
+
+                if (currentTime < startTime) {
+                    status = "Upcoming";
+                }
+                else if (currentTime >= startTime && currentTime < endTime) {
+                    status = "Ongoing";
+                }
+                else {
+                    status = "Completed";
+                }
+
+                document.getElementById("showStatus").innerText = status;
+            }
+
+            clearInterval(meetingInterval);
+
+            updateStatus();
+
+            meetingInterval = setInterval(updateStatus, 1000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

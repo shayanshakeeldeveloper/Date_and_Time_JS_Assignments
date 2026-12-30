@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 4 - Days Between Two Dates</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: #191919;
+            padding: 40px 35px;
+            border: 1px solid #393328;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #D6B477;
+            font-size: 26px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #D6B477;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            color-scheme: dark;
+        }
+
+        input:focus {
+            border-color: #D6B477;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #D6B477, #A98545);
+            border: none;
+            border-radius: 8px;
+            color: #171717;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #E9CE9B, #C39A55);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 10px;
+        }
+
+        #result h2 {
+            color: #D6B477;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .result-box {
+            padding: 15px 5px;
+            background: #191919;
+            border: 1px solid #393328;
+            border-radius: 8px;
+        }
+
+        .result-box h3 {
+            color: white;
+            font-size: 27px;
+            margin-bottom: 5px;
+        }
+
+        .result-box p {
+            color: #D6B477;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        #error {
+            color: #FF7070;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 30px 18px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .result-box h3 {
+                font-size: 22px;
+            }
+
+            .result-box p {
+                font-size: 9px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">📅</div>
+
+        <h1>DATE DIFFERENCE</h1>
+
+        <p class="subtitle">Calculate Days Between Two Dates</p>
+
+
+        <div class="input-group">
+
+            <label for="startDate">Start Date</label>
+
+            <input type="date" id="startDate">
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="endDate">End Date</label>
+
+            <input type="date" id="endDate">
+
+        </div>
+
+
+        <button onclick="calculateDays()">
+            Calculate Difference
+        </button>
+
+
+        <div id="result">
+
+            <h2>Date Difference</h2>
+
+            <div class="result-boxes">
+
+                <div class="result-box">
+
+                    <h3 id="totalDays">0</h3>
+
+                    <p>TOTAL DAYS</p>
+
+                </div>
+
+
+                <div class="result-box">
+
+                    <h3 id="weeks">0</h3>
+
+                    <p>WEEKS</p>
+
+                </div>
+
+
+                <div class="result-box">
+
+                    <h3 id="remainingDays">0</h3>
+
+                    <p>REMAINING DAYS</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <p id="error"></p>
+
+    </div>
+
+
+    <script>
+
+        let startDate = document.getElementById("startDate");
+
+        let endDate = document.getElementById("endDate");
+
+        let result = document.getElementById("result");
+
+        let error = document.getElementById("error");
+
+
+        function calculateDays() {
+
+            if (!startDate.value || !endDate.value) {
+
+                error.innerText = "Please select both dates!";
+
+                result.style.display = "none";
+
+                return;
+
+            }
+
+
+            let start = new Date(startDate.value + "T00:00:00");
+
+            let end = new Date(endDate.value + "T00:00:00");
+
+
+            let difference = Math.abs(
+                end.getTime() - start.getTime()
+            );
+
+
+            let totalDays = difference / (1000 * 60 * 60 * 24);
+
+
+            let weeks = Math.floor(totalDays / 7);
+
+            let remainingDays = totalDays % 7;
+
+
+            document.getElementById("totalDays").innerText =
+                totalDays;
+
+            document.getElementById("weeks").innerText =
+                weeks;
+
+            document.getElementById("remainingDays").innerText =
+                remainingDays;
+
+
+            result.style.display = "block";
+
+            error.innerText = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

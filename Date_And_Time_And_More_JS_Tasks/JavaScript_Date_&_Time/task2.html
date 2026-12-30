@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Age Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: #191919;
+            padding: 40px 35px;
+            border: 1px solid #393328;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #D6B477;
+            font-size: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #888888;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            color: #D6B477;
+            text-align: left;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 25px;
+            color-scheme: dark;
+        }
+
+        input:focus {
+            border-color: #D6B477;
+            box-shadow: 0 0 10px rgba(214, 180, 119, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #D6B477, #A98545);
+            border: none;
+            border-radius: 8px;
+            color: #171717;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #E9CE9B, #C39A55);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(214, 180, 119, 0.2);
+        }
+
+        #result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px 15px;
+            background: #252525;
+            border: 1px solid #51432B;
+            border-radius: 10px;
+        }
+
+        #result h2 {
+            color: #D6B477;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        #age {
+            color: white;
+            font-size: 17px;
+            line-height: 2;
+        }
+
+        #error {
+            color: #FF7070;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            #age {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🎂</div>
+
+        <h1>AGE CALCULATOR</h1>
+
+        <p class="subtitle">Discover Your Exact Age</p>
+
+        <label for="dob">Enter Your Date Of Birth</label>
+
+        <input type="date" id="dob">
+
+        <button onclick="calculateAge()">Calculate Age</button>
+
+        <div id="result">
+
+            <h2>Your Age</h2>
+
+            <p id="age"></p>
+
+        </div>
+
+        <p id="error"></p>
+
+    </div>
+
+
+    <script>
+
+        let dob = document.getElementById("dob");
+
+        let result = document.getElementById("result");
+
+        let age = document.getElementById("age");
+
+        let error = document.getElementById("error");
+        
+
+        let today = new Date();
+
+        let year = today.getFullYear();
+
+        let month = String(today.getMonth() + 1).padStart(2, "0");
+
+        let date = String(today.getDate()).padStart(2, "0");
+
+        dob.max = `${year}-${month}-${date}`;
+
+
+        function calculateAge() {
+
+            let birthDate = new Date(dob.value + "T00:00:00");
+
+            let currentDate = new Date();
+
+            if (!dob.value) {
+
+                error.innerText = "Please select your date of birth!";
+
+                result.style.display = "none";
+
+                return;
+
+            }
+
+
+            if (birthDate > currentDate) {
+
+                error.innerText = "Future date is not allowed!";
+
+                result.style.display = "none";
+
+                return;
+
+            }
+
+
+            let birthYear = birthDate.getFullYear();
+
+            let birthMonth = birthDate.getMonth();
+
+            let birthDay = birthDate.getDate();
+
+
+            let currentYear = currentDate.getFullYear();
+
+            let currentMonth = currentDate.getMonth();
+
+            let currentDay = currentDate.getDate();
+
+
+            let years = currentYear - birthYear;
+
+            let months = currentMonth - birthMonth;
+
+            let days = currentDay - birthDay;
+
+
+            if (days < 0) {
+
+                months--;
+
+                let previousMonth = new Date(
+                    currentYear,
+                    currentMonth,
+                    0
+                );
+
+                days += previousMonth.getDate();
+
+            }
+
+
+            if (months < 0) {
+
+                years--;
+
+                months += 12;
+
+            }
+
+
+            age.innerText = `${years} Years, ${months} Months, ${days} Days`;
+
+            result.style.display = "block";
+
+            error.innerText = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

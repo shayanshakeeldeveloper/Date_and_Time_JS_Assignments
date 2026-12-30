@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 8 - Time Zone Converter</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #b8860b;
+            box-shadow: 0 0 25px rgba(218, 165, 32, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .clock-card {
+            background: #292929;
+            border: 1px solid #444;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .clock-card h2 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .time {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .date {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .timezone {
+            color: #d4af37;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>World Time Zones</h1>
+
+        <p class="subtitle">Live time around the world</p>
+
+        <div class="clock-card">
+
+            <h2>🇵🇰 Karachi</h2>
+
+            <div class="time" id="karachiTime">00:00:00</div>
+
+            <div class="date" id="karachiDate"></div>
+
+            <div class="timezone">Asia/Karachi</div>
+
+        </div>
+
+        <div class="clock-card">
+
+            <h2>🇬🇧 London</h2>
+
+            <div class="time" id="londonTime">00:00:00</div>
+
+            <div class="date" id="londonDate"></div>
+
+            <div class="timezone">Europe/London</div>
+
+        </div>
+
+        <div class="clock-card">
+
+            <h2>🇺🇸 New York</h2>
+
+            <div class="time" id="newYorkTime">00:00:00</div>
+
+            <div class="date" id="newYorkDate"></div>
+
+            <div class="timezone">America/New_York</div>
+
+        </div>
+
+        <div class="clock-card">
+
+            <h2>🇯🇵 Tokyo</h2>
+
+            <div class="time" id="tokyoTime">00:00:00</div>
+
+            <div class="date" id="tokyoDate"></div>
+
+            <div class="timezone">Asia/Tokyo</div>
+
+        </div>
+
+        <div class="footer">
+            All clocks update automatically every second.
+        </div>
+
+    </div>
+
+    <script>
+
+        function updateWorldClock() {
+
+            let now = new Date();
+
+            // Karachi Time
+            let karachi = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Asia/Karachi",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            let karachiDate = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Asia/Karachi",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            document.getElementById("karachiTime").innerText =
+                karachi.format(now);
+
+            document.getElementById("karachiDate").innerText =
+                karachiDate.format(now);
+
+
+            // London Time
+            let london = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Europe/London",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            let londonDate = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Europe/London",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            document.getElementById("londonTime").innerText =
+                london.format(now);
+
+            document.getElementById("londonDate").innerText =
+                londonDate.format(now);
+
+
+            // New York Time
+            let newYork = new Intl.DateTimeFormat("en-US", {
+                timeZone: "America/New_York",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            let newYorkDate = new Intl.DateTimeFormat("en-US", {
+                timeZone: "America/New_York",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            document.getElementById("newYorkTime").innerText =
+                newYork.format(now);
+
+            document.getElementById("newYorkDate").innerText =
+                newYorkDate.format(now);
+
+
+            // Tokyo Time
+            let tokyo = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Asia/Tokyo",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            let tokyoDate = new Intl.DateTimeFormat("en-US", {
+                timeZone: "Asia/Tokyo",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            document.getElementById("tokyoTime").innerText =
+                tokyo.format(now);
+
+            document.getElementById("tokyoDate").innerText =
+                tokyoDate.format(now);
+
+        }
+
+        updateWorldClock();
+
+        setInterval(updateWorldClock, 1000);
+
+    </script>
+
+</body>
+
+</html>

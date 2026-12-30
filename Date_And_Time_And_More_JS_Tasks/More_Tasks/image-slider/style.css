@@ -1,0 +1,89 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #F3F1EC;
+  color: #111111;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  text-align: center;
+  max-width: 720px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #555555;
+  margin-bottom: 24px;
+}
+
+.image-box {
+  width: 100%;
+  border: 2px solid #111111;
+  background-color: #FFFFFF;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.image-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+.image-box:active img {
+  opacity: 0.85;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  background-color: #111111;
+  color: #F3F1EC;
+  border: 2px solid #111111;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+  background-color: #F3F1EC;
+  color: #111111;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.counter {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}

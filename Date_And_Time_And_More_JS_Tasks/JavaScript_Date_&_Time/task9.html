@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 9 - Monthly Calendar Generator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #b8860b;
+            box-shadow: 0 0 25px rgba(218, 165, 32, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        .selectors {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        select,
+        input {
+            flex: 1;
+            width: 100%;
+            padding: 12px;
+            background: #292929;
+            border: 1px solid #555;
+            border-radius: 7px;
+            color: white;
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #d4af37;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .calendar-header h2 {
+            color: #d4af37;
+            font-size: 21px;
+            text-align: center;
+        }
+
+        button {
+            background: linear-gradient(135deg, #d4af37, #a67c00);
+            color: black;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+        }
+
+        .day-name {
+            text-align: center;
+            padding: 12px 0;
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .date {
+            min-height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #292929;
+            border-radius: 7px;
+            border: 1px solid #383838;
+            font-size: 15px;
+        }
+
+        .empty {
+            background: transparent;
+            border: none;
+        }
+
+        .today {
+            background: #d4af37;
+            color: #111;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        .footer {
+            text-align: center;
+            color: #aaa;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 450px) {
+
+            .container {
+                padding: 15px;
+            }
+
+            .calendar {
+                gap: 4px;
+            }
+
+            .date {
+                min-height: 42px;
+                font-size: 13px;
+            }
+
+            .day-name {
+                font-size: 11px;
+                padding: 8px 0;
+            }
+
+            .calendar-header h2 {
+                font-size: 16px;
+            }
+
+            button {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Monthly Calendar</h1>
+
+        <div class="selectors">
+
+            <select id="monthSelect"></select>
+
+            <input type="number" id="yearSelect" placeholder="Enter Year">
+
+        </div>
+
+        <div class="calendar-header">
+
+            <button onclick="previousMonth()">❮ Previous</button>
+
+            <h2 id="calendarTitle"></h2>
+
+            <button onclick="nextMonth()">Next ❯</button>
+
+        </div>
+
+        <div class="calendar" id="calendar">
+
+        </div>
+
+        <div class="footer">
+            Today's date is highlighted in gold.
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let currentDate = new Date();
+
+        let selectedMonth = currentDate.getMonth();
+
+        let selectedYear = currentDate.getFullYear();
+
+
+        let monthSelect = document.getElementById("monthSelect");
+
+        let yearSelect = document.getElementById("yearSelect");
+
+        let calendar = document.getElementById("calendar");
+
+        let calendarTitle = document.getElementById("calendarTitle");
+
+
+        let months = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+        ];
+
+
+        let weekdays = [
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat"
+        ];
+
+
+        // Month dropdown generate karna
+
+        months.forEach(function (month, index) {
+
+            let option = document.createElement("option");
+
+            option.value = index;
+
+            option.innerText = month;
+
+            monthSelect.appendChild(option);
+
+        });
+
+
+        // Initial values set karna
+
+        monthSelect.value = selectedMonth;
+
+        yearSelect.value = selectedYear;
+
+
+        // Calendar generate karna
+
+        function generateCalendar() {
+
+            calendar.innerHTML = "";
+
+
+            // Selected month aur year ka title
+
+            calendarTitle.innerText =
+                months[selectedMonth] + " " + selectedYear;
+
+
+            monthSelect.value = selectedMonth;
+
+            yearSelect.value = selectedYear;
+
+
+            // Weekdays show karna
+
+            for (let i = 0; i < weekdays.length; i++) {
+
+                let day = document.createElement("div");
+
+                day.classList.add("day-name");
+
+                day.innerText = weekdays[i];
+
+                calendar.appendChild(day);
+
+            }
+
+
+            // Month ka first day
+
+            let firstDay = new Date(
+                selectedYear,
+                selectedMonth,
+                1
+            ).getDay();
+
+
+            // Month ke total days
+
+            let totalDays = new Date(
+                selectedYear,
+                selectedMonth + 1,
+                0
+            ).getDate();
+
+
+            // Starting empty spaces
+
+            for (let i = 0; i < firstDay; i++) {
+
+                let empty = document.createElement("div");
+
+                empty.classList.add("date", "empty");
+
+                calendar.appendChild(empty);
+
+            }
+
+
+            // Month ki tamam dates
+
+            for (let date = 1; date <= totalDays; date++) {
+
+                let dateBox = document.createElement("div");
+
+                dateBox.classList.add("date");
+
+                dateBox.innerText = date;
+
+
+                // Current date check karna
+
+                if (
+                    date === currentDate.getDate() &&
+                    selectedMonth === currentDate.getMonth() &&
+                    selectedYear === currentDate.getFullYear()
+                ) {
+
+                    dateBox.classList.add("today");
+
+                }
+
+
+                calendar.appendChild(dateBox);
+
+            }
+
+        }
+
+
+        // Previous Month
+
+        function previousMonth() {
+
+            selectedMonth--;
+
+            if (selectedMonth < 0) {
+
+                selectedMonth = 11;
+
+                selectedYear--;
+
+            }
+
+            generateCalendar();
+
+        }
+
+
+        // Next Month
+
+        function nextMonth() {
+
+            selectedMonth++;
+
+            if (selectedMonth > 11) {
+
+                selectedMonth = 0;
+
+                selectedYear++;
+
+            }
+
+            generateCalendar();
+
+        }
+
+
+        // Dropdown se month change
+
+        monthSelect.addEventListener("change", function () {
+
+            selectedMonth = Number(monthSelect.value);
+
+            generateCalendar();
+
+        });
+
+
+        // Input se year change
+
+        yearSelect.addEventListener("change", function () {
+
+            let year = Number(yearSelect.value);
+
+            if (
+                Number.isInteger(year) &&
+                year >= 1 &&
+                year <= 9999
+            ) {
+
+                selectedYear = year;
+
+                generateCalendar();
+
+            } else {
+
+                alert("Please enter a valid year between 1 and 9999!");
+
+                yearSelect.value = selectedYear;
+
+            }
+
+        });
+
+
+        // Initial Calendar
+
+        generateCalendar();
+
+    </script>
+
+</body>
+
+</html>

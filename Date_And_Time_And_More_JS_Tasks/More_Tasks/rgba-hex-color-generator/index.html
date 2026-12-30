@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RGBA & HEX Color Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>RGBA & HEX Color Generator</h1>
+      <p class="subtitle">Sliders adjust karein ya random color generate karein aur CSS code copy karein</p>
+    </header>
+
+    <section class="workspace">
+      <div class="preview-panel">
+        <div id="color-preview" class="color-preview">
+          <span id="preview-label">#2457FF</span>
+        </div>
+        <button id="random-btn" class="btn-primary" type="button">Generate Random Color</button>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <div class="label-row">
+            <label for="red">Red (R)</label>
+            <span id="red-val">36</span>
+          </div>
+          <input type="range" id="red" min="0" max="255" value="36" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="green">Green (G)</label>
+            <span id="green-val">87</span>
+          </div>
+          <input type="range" id="green" min="0" max="255" value="87" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="blue">Blue (B)</label>
+            <span id="blue-val">255</span>
+          </div>
+          <input type="range" id="blue" min="0" max="255" value="255" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="alpha">Alpha (Opacity)</label>
+            <span id="alpha-val">1</span>
+          </div>
+          <input type="range" id="alpha" min="0" max="1" step="0.01" value="1" />
+        </div>
+
+        <div class="outputs">
+          <div class="output-row">
+            <code id="hex-code">#2457FF</code>
+            <button id="copy-hex" class="btn-copy" type="button">Copy HEX</button>
+          </div>
+          <div class="output-row">
+            <code id="rgba-code">rgba(36, 87, 255, 1)</code>
+            <button id="copy-rgba" class="btn-copy" type="button">Copy RGBA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

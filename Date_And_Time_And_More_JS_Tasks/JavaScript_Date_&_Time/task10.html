@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task 10 - Subscription Expiry Tracker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #111;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #b8860b;
+            box-shadow: 0 0 25px rgba(218, 165, 32, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #292929;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #d4af37, #a67c00);
+            color: black;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .add-btn:hover {
+            opacity: 0.85;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .summary-card {
+            background: #292929;
+            padding: 18px 10px;
+            text-align: center;
+            border-radius: 9px;
+            border: 1px solid #444;
+        }
+
+        .summary-card h2 {
+            color: #d4af37;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .summary-card p {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .section-title {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .subscription-card {
+            background: #292929;
+            padding: 18px;
+            border-radius: 9px;
+            border: 1px solid #444;
+            margin-bottom: 12px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .subscription-card h3 {
+            color: white;
+            font-size: 18px;
+        }
+
+        .expiry-date {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .active {
+            color: #4ade80;
+        }
+
+        .warning {
+            color: #facc15;
+        }
+
+        .expired {
+            color: #ff6666;
+        }
+
+        .delete-btn {
+            padding: 8px 13px;
+            background: #8b2525;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b83232;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #888;
+            padding: 25px 10px;
+            background: #292929;
+            border-radius: 8px;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 12px;
+            color: #ff6666;
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .summary {
+                gap: 7px;
+            }
+
+            .summary-card {
+                padding: 15px 5px;
+            }
+
+            .summary-card h2 {
+                font-size: 21px;
+            }
+
+            .summary-card p {
+                font-size: 10px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Subscription Tracker</h1>
+
+        <p class="subtitle">
+            Manage your subscriptions and expiry dates
+        </p>
+
+
+        <!-- Add Subscription Form -->
+
+        <div class="form-group">
+
+            <label for="subscriptionName">
+                Subscription Name
+            </label>
+
+            <input type="text" id="subscriptionName" placeholder="Example: Netflix">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="expiryDate">
+                Expiry Date
+            </label>
+
+            <input type="date" id="expiryDate">
+
+        </div>
+
+
+        <button class="add-btn" onclick="addSubscription()">
+            + Add Subscription
+        </button>
+
+        <p id="message"></p>
+
+
+        <!-- Summary -->
+
+        <div class="summary">
+
+            <div class="summary-card">
+
+                <h2 id="totalCount">0</h2>
+
+                <p>Total</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h2 id="activeCount">0</h2>
+
+                <p>Active</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <h2 id="expiredCount">0</h2>
+
+                <p>Expired</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Subscription List -->
+
+        <h2 class="section-title">
+            My Subscriptions
+        </h2>
+
+        <div id="subscriptionList">
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // LocalStorage se data lena
+
+        let subscriptions = JSON.parse(
+            localStorage.getItem("subscriptions")
+        ) || [];
+
+
+        // Aaj ki date ko local format mein convert karna
+
+        function getToday() {
+
+            let today = new Date();
+
+            today.setHours(0, 0, 0, 0);
+
+            return today;
+
+        }
+
+
+        // Remaining days calculate karna
+
+        function getRemainingDays(expiryDate) {
+
+            let today = getToday();
+
+            let expiry = new Date(expiryDate + "T00:00:00");
+
+            let difference = expiry.getTime() - today.getTime();
+
+            let remainingDays = Math.ceil(
+                difference / (1000 * 60 * 60 * 24)
+            );
+
+            return remainingDays;
+
+        }
+
+
+        // Subscription add karna
+
+        function addSubscription() {
+
+            let name = document.getElementById("subscriptionName").value.trim();
+
+            let expiryDate = document.getElementById("expiryDate").value;
+
+            let message = document.getElementById("message");
+
+
+            message.innerText = "";
+
+
+            if (name === "" || expiryDate === "") {
+
+                message.innerText = "Please enter all details!";
+
+                return;
+
+            }
+
+
+            let selectedDate = new Date(expiryDate + "T00:00:00");
+
+
+            if (isNaN(selectedDate.getTime())) {
+
+                message.innerText = "Please enter a valid expiry date!";
+
+                return;
+
+            }
+
+
+            // Past date allow nahi hogi
+
+            if (getRemainingDays(expiryDate) < 0) {
+
+                message.innerText = "Please select today or a future date!";
+
+                return;
+
+            }
+
+
+            // New subscription object
+
+            let subscription = {
+
+                id: Date.now(),
+
+                name: name,
+
+                expiryDate: expiryDate
+
+            };
+
+
+            subscriptions.push(subscription);
+
+
+            saveData();
+
+
+            document.getElementById("subscriptionName").value = "";
+
+            document.getElementById("expiryDate").value = "";
+
+
+            displaySubscriptions();
+
+        }
+
+
+        // Data localStorage mein save karna
+
+        function saveData() {
+
+            localStorage.setItem(
+                "subscriptions",
+                JSON.stringify(subscriptions)
+            );
+
+        }
+
+
+        // Subscriptions display karna
+
+        function displaySubscriptions() {
+
+            let subscriptionList =
+                document.getElementById("subscriptionList");
+
+
+            subscriptionList.innerHTML = "";
+
+
+            // Nearest expiry wali subscription pehle
+
+            let sortedSubscriptions = [...subscriptions].sort(
+                function (a, b) {
+
+                    return new Date(a.expiryDate) -
+                        new Date(b.expiryDate);
+
+                }
+            );
+
+
+            // Expired subscriptions filter karna
+
+            let expiredSubscriptions = subscriptions.filter(
+                function (subscription) {
+
+                    return getRemainingDays(subscription.expiryDate) < 0;
+
+                }
+            );
+
+
+            // Active subscriptions filter karna
+
+            let activeSubscriptions = subscriptions.filter(
+                function (subscription) {
+
+                    return getRemainingDays(subscription.expiryDate) >= 0;
+
+                }
+            );
+
+
+            // Summary update karna
+
+            document.getElementById("totalCount").innerText =
+                subscriptions.length;
+
+            document.getElementById("activeCount").innerText =
+                activeSubscriptions.length;
+
+            document.getElementById("expiredCount").innerText =
+                expiredSubscriptions.length;
+
+
+            // Empty list check
+
+            if (sortedSubscriptions.length === 0) {
+
+                subscriptionList.innerHTML = `
+                    <div class="empty-message">
+                        No subscriptions added yet!
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            // Sorted subscriptions show karna
+
+            sortedSubscriptions.forEach(function (subscription) {
+
+                let remainingDays =
+                    getRemainingDays(subscription.expiryDate);
+
+
+                let status = "";
+
+                let statusClass = "";
+
+
+                if (remainingDays < 0) {
+
+                    status = "Expired";
+
+                    statusClass = "expired";
+
+                }
+
+                else if (remainingDays <= 7) {
+
+                    status = "⚠️ Expiring Soon!";
+
+                    statusClass = "warning";
+
+                }
+
+                else {
+
+                    status = "Active";
+
+                    statusClass = "active";
+
+                }
+
+
+                let remainingText = "";
+
+
+                if (remainingDays < 0) {
+
+                    remainingText =
+                        Math.abs(remainingDays) + " days ago";
+
+                }
+
+                else if (remainingDays === 0) {
+
+                    remainingText = "Expires Today!";
+
+                }
+
+                else {
+
+                    remainingText = remainingDays + " days remaining";
+
+                }
+
+
+                let card = document.createElement("div");
+
+                card.classList.add("subscription-card");
+
+
+                card.innerHTML = `
+
+                    <div class="card-top">
+
+                        <h3></h3>
+
+                        <button class="delete-btn">
+                            Delete
+                        </button>
+
+                    </div>
+
+                    <p class="expiry-date">
+                        Expiry Date: ${subscription.expiryDate}
+                    </p>
+
+                    <p class="status ${statusClass}">
+                        ${status} - ${remainingText}
+                    </p>
+
+                `;
+
+
+                // Name safely insert karna
+
+                card.querySelector("h3").innerText =
+                    subscription.name;
+
+
+                // Delete button
+
+                card.querySelector(".delete-btn").addEventListener(
+                    "click",
+                    function () {
+
+                        deleteSubscription(subscription.id);
+
+                    }
+                );
+
+
+                subscriptionList.appendChild(card);
+
+            });
+
+        }
+
+
+        // Subscription delete karna
+
+        function deleteSubscription(id) {
+
+            subscriptions = subscriptions.filter(
+                function (subscription) {
+
+                    return subscription.id !== id;
+
+                }
+            );
+
+
+            saveData();
+
+            displaySubscriptions();
+
+        }
+
+
+        // Initial display
+
+        displaySubscriptions();
+
+
+    </script>
+
+</body>
+
+</html>
